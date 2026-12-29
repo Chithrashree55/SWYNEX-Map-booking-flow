@@ -1,0 +1,23 @@
+T01 PASS | Normal input — create, confirm, complete
+  Expected: pending → open → closed; 25 bookings
+  Observed: pending → open → closed; 25 bookings
+T02 PASS | Missing slot — reject creation
+  Expected: Error; record count remains 24
+  Observed: Select both a service and a time slot. Count: 24
+T03 PASS | Constraint violation — cancel closed booking
+  Expected: Error; booking remains closed
+  Observed: Cannot cancel a closed booking. State: closed
+T04 PASS | Cancel pending booking
+  Expected: pending → cancelled; cannot confirm
+  Observed: pending → cancelled; confirmation rejected
+T05 PASS | Cancel open booking
+  Expected: open → cancelled; cannot complete
+  Observed: open → cancelled; completion rejected
+T06 PASS | Unsupported time slot
+  Expected: Error; 24 records unchanged
+  Observed: Unsupported time rejected; 24 unchanged records
+T07 PASS | Reset restores source
+  Expected: 24 records exactly match initial source
+  Observed: Reset matches all 24 source records; demo ID sequence reset
+
+7/7 passed

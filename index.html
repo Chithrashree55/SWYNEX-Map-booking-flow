@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Service | Booking simulator</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="wrap head"><div><span class="eyebrow">FIELD SERVICE / SIMULATION</span><h1>Booking flow</h1><p>Explore the customer journey from request to completion or cancellation.</p></div><button id="reset" class="secondary">Reset simulation</button></div></header>
+<main class="wrap">
+<section class="cards" id="counts" aria-label="Booking counts"></section>
+<div class="layout">
+<section class="panel">
+<h2>New booking</h2><p class="muted">Choose from the supplied fictional services and time slots.</p>
+<form id="booking-form" novalidate>
+<label for="service">Service</label><select id="service"><option value="">Select service</option></select>
+<label for="slot">Time slot</label><select id="slot"><option value="">Select time</option></select>
+<button type="submit" class="primary">Create booking</button>
+</form>
+<div id="message" role="status" aria-live="polite" class="message">Select an existing booking or create a new one.</div>
+<hr>
+<h2>Selected booking</h2><div id="details"></div><div id="actions" class="actions"></div>
+</section>
+<section class="panel flow"><div class="section-head"><h2>State map</h2><a href="diagrams/booking-flow.pdf" target="_blank" rel="noopener">View PDF ↗</a></div><img src="diagrams/booking-flow.png" alt="Booking starts with input validation. Valid input creates pending. Pending may be confirmed to open or cancelled. Open may be completed to closed or cancelled. Closed and cancelled are terminal."></section>
+</div>
+<section class="panel records"><div class="section-head"><div><h2>Booking records</h2><p class="muted">Original practice data + session changes. Select a row to inspect its available actions.</p></div><label class="filter">Status <select id="filter"><option value="all">All statuses</option><option>pending</option><option>open</option><option>closed</option><option>cancelled</option></select></label></div>
+<div class="table-scroll"><table><thead><tr><th>Booking ID</th><th>Service</th><th>Slot</th><th>Technician</th><th>Status</th><th></th></tr></thead><tbody id="records"></tbody></table></div>
+</section>
+</main>
+<footer class="wrap">Synthetic training data only. No real scheduling, users or dispatch. Changes are not saved after reload.</footer>
+<script src="assets/data.js"></script><script src="assets/model.js"></script><script src="assets/app.js"></script>
+</body></html>
